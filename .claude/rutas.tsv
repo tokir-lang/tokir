@@ -34,7 +34,7 @@ docs/LLM_RULES.md	docs/SPEC.md; AGENTS.md, «La medida»	viaja en cada petición
 README.md	docs/SPEC.md; tests/eval-results.test.ts	el TypeScript del ejemplo es la salida real de tokir build: vuelve a generarlo si cambia el generador. La portada dice lo que se midió, y una prueba compara sus cifras
 assets/logo.svg	README.md	es la imagen de la portada, y la misma que la persona subió a la organización de GitHub, a Gravatar (de ahí la toma npm) y, con texto, a la vista previa del repositorio: si cambia, se vuelve a subir allá
 examples/*.tkr	tests/cli.test.ts; AGENTS.md, «La medida»	una prueba compara la salida exacta de order-processor, y de los dos ejemplos sale el ahorro que se publica: si cambian, cambia también su versión de tests/samples/by-hand
-package.json	src/cli.ts; .claude/README.md	la versión se repite en VERSION, y prepare activa el pre-push
+package.json	src/cli.ts; .claude/README.md; AGENTS.md, «Cómo trabajar»	la versión se repite en VERSION, y prepare activa el pre-push; publicar una versión tiene su orden, y un número publicado no se repite
 .claude/*	.claude/README.md	qué es cada pieza y cómo se prueba; el repositorio es público
 .githooks/*	.claude/README.md	cómo se prueba que detiene un secreto, una vulnerabilidad y un código que no pasa
 eslint.config.mjs	.claude/README.md	cada regla que se apaga lleva su porqué

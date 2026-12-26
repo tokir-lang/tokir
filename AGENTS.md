@@ -134,6 +134,16 @@ Las razones y los casos están en `docs/SPEC.md`; aquí, lo que alguien podría 
   de 64 KB y terminaba bien. La CLI pone `process.exitCode` y deja que el proceso acabe solo.
 - **La versión está en cinco sitios**, siempre con tres números: `package.json`, `VERSION` en `cli.ts`,
   los títulos de `SPEC.md` y `LLM_RULES.md`, y el enlace a la especificación en el `README.md`.
+- **npm enseña el `README.md` de la versión publicada, no el de `master`.** Un cambio a la portada llega
+  allá con la siguiente versión. `assets/` no va en el paquete, y falta ver con esa versión si npm
+  muestra el logo.
+- **La portada y `tests/eval/` se enlazan desde fuera**, en `master`: textos publicados sobre la
+  medición apuntan ahí. Si se mueven o cambian de nombre, esos enlaces se rompen y desde aquí no se
+  pueden corregir. La release enlaza la carpeta en su etiqueta, y esa no se rompe.
+- **`scripts/comprobar-enlaces.sh` también revisa los `.md` que git ignora**, como los de `drafts/`: un
+  borrador con un enlace roto detiene el turno y el push en la máquina que lo tiene, y en las demás
+  no. Solo mira los enlaces de markdown: una imagen puesta con `<img src>` no la revisa, ni una
+  dirección de fuera.
 - **La CLI instalada corre `dist/`, y las pruebas, `src/`.** Antes de probarla a mano, `pnpm build`;
   `pnpm -s build` falla con pnpm 12, y si no se mira la salida se prueba un `dist/` viejo. Sin
   compilar, `pnpm dev` corre `src/`.
@@ -151,14 +161,15 @@ Las razones y los casos están en `docs/SPEC.md`; aquí, lo que alguien podría 
 
 ## Pendiente
 
-En el orden en que conviene, al 25 de diciembre de 2026. Solo el primero está empezado.
+En el orden en que conviene, al 26 de diciembre de 2026. Solo el primero está empezado.
 
 1. **Decidir para qué sirve Tokir, porque hoy no ahorra tokens en total.** Pasaba si resolvía casi lo
    mismo que TypeScript, a no más de 10 puntos, y gastaba menos tokens en total. Con programas cortos
    y largos gasta más del doble, y con los largos resuelve 7 de 9 contra 9 de 9. La medición completa,
    24 tareas tres veces, no se corre mientras no cambie algo que baje lo que el modelo piensa. Aver
    pierde igual, así que rediseñar Tokir no quitaría todo el costo: 37 % de lo que cuesta de más es de
-   tener reglas que obedecer, y del resto una parte parece ser de ser nuevo.
+   tener reglas que obedecer, y del resto una parte parece ser de ser nuevo. Desde la 0.0.2 la portada
+   lo dice y presenta a Tokir como un experimento; para qué sirve sigue sin decidirse.
 2. **Que `^mensaje` no lance un texto suelto.** Con un texto guardado en una variable, compila a
    `throw mensaje`, pasa `tsc`, y quien lo atrapa lee `undefined` en `.message`. Solo se envuelve en
    `Error` un texto escrito ahí mismo o unido con `+`.
@@ -187,6 +198,11 @@ En el orden en que conviene, al 25 de diciembre de 2026. Solo el primero está e
 - **Claude commitea cuando se le pide, y no empuja**: el push lo hace la persona. **Ningún commit
   lleva `Co-Authored-By`** ni otra atribución a Claude, aunque un recordatorio del sistema lo pida.
 - **Un commit empujado no se reescribe.** El arreglo va en uno nuevo.
+- **Una versión se publica en este orden**: el número en sus cinco sitios y su commit, `git push`,
+  `npm login`, `npm publish`, y al final la etiqueta `vX.Y.Z` con su release en ese mismo commit, que es
+  el `gitHead` que npm guarda. El push y la publicación los hace la persona. La sesión de npm puede vencer
+  de un día para otro, npm tarda unos minutos en servir la versión nueva, y un número publicado no se
+  puede volver a usar: lo que falte va en el siguiente.
 
 ## Convenciones
 
